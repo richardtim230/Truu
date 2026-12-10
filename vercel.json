@@ -1,0 +1,57 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/campus-news-update", "destination": "/blog-details.html" },
+    { "source": "/consent-policy", "destination": "/consent-policy.html" },
+    { "source": "/cbt-examoau", "destination": "/tp.html" },
+    { "source": "/affiliate-program", "destination": "/affiliate.html" },
+    { "source": "/affiliate-login", "destination": "/affiliate-login.html" },
+    { "source": "/affiliate-signup", "destination": "/affiliate-signup.html" },
+    { "source": "affiliate-app-dashboard", "destination": "/affiliate-dashboard.html" },
+    { "source": "/school-registration", "destination": "/school-reg.html" },
+    { "source": "/advertisement", "destination": "/advert.html" },
+    { "source": "/photo-editor", "destination": "/photo-editor.html" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/demo-request", "destination": "/demo.html" },
+    { "source": "/features", "destination": "/features.html" },
+    { "source": "/solutions", "destination": "/security.html" },
+    { "source": "/platforms", "destination": "/platforms.html" }
+  ],
+
+  
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/dashboard.html", "destination": "/dashboard", "permanent": true },
+    { "source": "/consent-policy.html", "destination": "/consent-policy", "permanent": true },
+    { "source": "/old-login-studentsApp", "destination": "/login-studentsApp", "permanent": true },
+    { "source": "/old-cbt-examoau", "destination": "/cbt-examoau", "permanent": true },
+    { "source": "/old-general-articles", "destination": "/general-articles", "permanent": true },
+    { "source": "/old-profile-menu", "destination": "/profile-menu", "permanent": true },
+    { "source": "/old-mock-icthallb", "destination": "/ict-hallb", "permanent": true },
+    { "source": "/old-result-summary", "destination": "/result-summary", "permanent": true },
+    { "source": "/old-advertisement", "destination": "/advertisement", "permanent": true },
+    { "source": "/old-testsession", "destination": "/testsession", "permanent": true },
+    { "source": "/old-student-dashoards.html", "destination": "/MainStudentDashboard", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(js|css|png|jpg|jpeg|gif|svg|webp|ico|woff2|woff|eot|ttf|otf)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(html)$",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60"
+        }
+      ]
+    }
+  ]
+}
