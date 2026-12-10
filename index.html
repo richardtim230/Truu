@@ -60,7 +60,7 @@
 </section></main>
 </div>
 <script>
-const API=(window.AMBASSADOR_API_BASE||"/api/ambassadors").replace(/\/$/,"");
+const API=(window.AMBASSADOR_API_BASE||"https://examguide.onrender.com/api/ambassadors").replace(/\/$/,"");
 const $=id=>document.getElementById(id);
 function showMessage(text,type="error"){const el=$("notice");el.textContent=text;el.className="message show "+type;}
 function clearMessage(){$("notice").className="message";}
