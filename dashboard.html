@@ -70,7 +70,7 @@
 <div class="foot">ExamCompass Ambassador Network · Your contribution helps more students find learning support.</div>
 </main><div class="toast" id="toast"></div>
 <script>
-const API=(window.AMBASSADOR_API_BASE||"/api/ambassadors").replace(/\/$/,""),WALLET_API=(window.WALLET_API_BASE||"/api/wallet").replace(/\/$/,"");
+const API=(window.AMBASSADOR_API_BASE||"https://examguide.onrender.com/api/ambassadors").replace(/\/$/,""),WALLET_API=(window.WALLET_API_BASE||"/api/wallet").replace(/\/$/,"");
 let token=localStorage.getItem("ec_ambassador_token"),refPage=1,refPages=1,refTotal=0,transactionsCache=[];
 if(!token)location.replace("index.html");
 const auth={Authorization:"Bearer "+token,"Content-Type":"application/json"},$=id=>document.getElementById(id);
