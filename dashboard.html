@@ -19,7 +19,7 @@
 </div><div class="footer">ExamCompass Ambassador Network · Your contribution helps more students find learning support.</div>
 </main>
 <script>
-const API=(window.AMBASSADOR_API_BASE||"/api/ambassadors").replace(/\/$/,"");const token=localStorage.getItem("ec_ambassador_token");if(!token)location.replace("index.html");
+const API=(window.AMBASSADOR_API_BASE||"https://examguide.onrender.com/api/ambassadors").replace(/\/$/,"");const token=localStorage.getItem("ec_ambassador_token");if(!token)location.replace("index.html");
 const headers={Authorization:"Bearer "+token};const $=id=>document.getElementById(id);
 $("logout").onclick=()=>{localStorage.removeItem("ec_ambassador_token");location.replace("index.html")};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("refLink").value);$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy link",1600)}catch(e){$("refLink").select();document.execCommand("copy");$("copy").textContent="Copied"}};
