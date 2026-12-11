@@ -27,7 +27,7 @@
 .commission-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}
 .commission-box{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}
 .commission-box span{display:block;font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase}
-.commission-box strong{display:block;font:800 18px Manrope;color:var(--navy);margin-top:6px}
+.commission-box strong{display:block;font:800 18px Manrope;color:var(--navy);margin-top:6px}.commission-box .commission-points{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--muted)}
 .commission-box.pending{background:#fffaf0;border-color:#f3e3c0}.commission-box.approved{background:#f1fbf6;border-color:#d6eee2}
 .ledger-wrap{overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch}
 .ledger{width:100%;border-collapse:collapse;min-width:610px;font-size:11px}
@@ -38,7 +38,7 @@
 .ledger-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 8px}
 .ledger-section-title h3{font:800 12px Manrope;color:var(--navy);margin:0}
 .ledger-note{padding:10px 12px;border-radius:9px;background:#f5f8fd;color:#64748b;font-size:10px;line-height:1.5;margin:10px 0 14px}
-@media(max-width:700px){.finance-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.finance-kpi{padding:11px}.finance-kpi strong{font-size:17px}.commission-summary{gap:6px}.commission-box{padding:9px}.commission-box strong{font-size:15px}.ledger-section-title{align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){.finance-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.finance-kpi{padding:11px}.finance-kpi strong{font-size:17px}.commission-summary{gap:6px}.commission-box{padding:9px}.commission-box strong{font-size:15px}.commission-box .commission-points{font-size:10px}.ledger-section-title{align-items:flex-start;flex-direction:column}}
 </style></head><body>
 <aside class="sidebar"><div class="sidebar-brand"><div class="brand">Exam<span>Compass</span></div></div><div class="nav-label">WORKSPACE</div><nav class="nav-list">
 <button class="nav-item active" data-section="overview"><span class="ico">⌂</span>Overview</button><button class="nav-item" data-section="referralsTab"><span class="ico">♧</span>Referrals</button><button class="nav-item" data-section="ambassadorTasks"><span class="ico">✦</span>Ambassador tasks</button><button class="nav-item" data-section="earningsTab"><span class="ico">↗</span>Earnings & activity</button><button class="nav-item" data-section="walletTab"><span class="ico">▣</span>Wallet & withdrawals</button><button class="nav-item" data-section="profileSection"><span class="ico">◎</span>My profile</button><button class="nav-item" data-section="resourcesSection"><span class="ico">✦</span>Support & resources</button></nav><div class="sidebar-bottom"><div class="sidebar-help"><strong>Ambassador support</strong>Need help with your account or programme activities? Visit the support section.</div></div></aside>
@@ -61,9 +61,9 @@
 <div class="ledger-section-title"><h3>Referral commissions</h3><span class="pill">30 task points per qualified referral</span></div>
 <p class="desc">A commission remains pending until the referred student completes the required verification and minimum ₦500 successful deposit. Once released, it appears as approved task points.</p>
 <div class="commission-summary">
-<div class="commission-box"><span>Total commissions</span><strong id="commissionTotal">0</strong></div>
-<div class="commission-box pending"><span>Pending</span><strong id="commissionPending">0</strong></div>
-<div class="commission-box approved"><span>Approved</span><strong id="commissionApproved">0</strong></div>
+<div class="commission-box"><span>Total commissions</span><strong id="commissionTotal">0 commissions</strong><small class="commission-points" id="commissionTotalPoints">0 task points</small></div>
+<div class="commission-box pending"><span>Pending</span><strong id="commissionPending">0 commissions</strong><small class="commission-points" id="commissionPendingPoints">0 task points</small></div>
+<div class="commission-box approved"><span>Approved</span><strong id="commissionApproved">0 commissions</strong><small class="commission-points" id="commissionApprovedPoints">0 task points</small></div>
 </div>
 <div class="ledger-wrap"><table class="ledger"><thead><tr><th>Referred student</th><th>Referral date</th><th>Commission</th><th>Status</th></tr></thead><tbody id="commissionRows"><tr><td colspan="4" class="empty">Loading commissions…</td></tr></tbody></table></div>
 <div class="ledger-note">Approved referral commissions are credited to your ambassador task-point balance. They are programme points, not withdrawable cash. Your task-point balance is shown separately in the wallet summary.</div>
@@ -166,9 +166,16 @@ async function loadCommissionRecords(){
    return {student,reward,state};
   }).filter(x=>["pending","credited","approved"].includes(x.state));
   const pending=commissionCache.filter(x=>x.state==="pending"),approved=commissionCache.filter(x=>["credited","approved"].includes(x.state));
-  $("commissionTotal").textContent=commissionCache.length;
-  $("commissionPending").textContent=`${pending.length} · ${pending.length*30} pts`;
-  $("commissionApproved").textContent=`${approved.length} · ${approved.reduce((n,x)=>n+Number(x.reward.points||30),0)} pts`;
+  const pendingPoints=pending.reduce((n,x)=>n+Number(x.reward.points||30),0);
+  const approvedPoints=approved.reduce((n,x)=>n+Number(x.reward.points||30),0);
+  const totalPoints=pendingPoints+approvedPoints;
+  const commissionCount=n=>`${n} commission${n===1?"":"s"}`;
+  $("commissionTotal").textContent=commissionCount(commissionCache.length);
+  $("commissionTotalPoints").textContent=`${totalPoints} task points`;
+  $("commissionPending").textContent=commissionCount(pending.length);
+  $("commissionPendingPoints").textContent=`${pendingPoints} task points`;
+  $("commissionApproved").textContent=commissionCount(approved.length);
+  $("commissionApprovedPoints").textContent=`${approvedPoints} task points`;
   if(!commissionCache.length){body.innerHTML='<tr><td colspan="4" class="empty">No referral commissions have been recorded yet.</td></tr>';return}
   body.innerHTML=commissionCache.sort((a,b)=>new Date(b.student.createdAt||0)-new Date(a.student.createdAt||0)).map(x=>{
    const credited=["credited","approved"].includes(x.state),date=x.student.createdAt?new Date(x.student.createdAt).toLocaleDateString():"—";
